@@ -1,32 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>NOCTURN — Escape the Manor</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>NEON VELOCITY</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <canvas id="game"></canvas>
-<div id="vignette"></div>
-<div id="grain"></div>
-<div id="hud">
-  <div id="objective">Find the 3 sigils <span id="count">0 / 3</span></div>
-  <div id="battery"><span>FLASHLIGHT</span><div><i id="power"></i></div></div>
-  <button id="flash" aria-label="Flashlight">⚡</button>
+<div id="speed"><b id="kmh">0</b><span>KM/H</span></div>
+<div id="score"><small>SCORE</small><b id="points">000000</b></div>
+<div id="combo">×1 COMBO</div>
+<div id="warning">NEAR MISS</div>
+<div id="controls"><button id="left">◀</button><button id="brake">▼</button><button id="right">▶</button></div>
+<div id="menu" class="overlay">
+ <div class="logo"><small>PIXEL</small><h1>VELOCITY</h1><p>NEON NIGHT RUN</p></div>
+ <button id="start">START ENGINE</button>
+ <div class="hint">STEER  ←  →  OR  A  D &nbsp;·&nbsp; BRAKE  ↓  OR  S</div>
 </div>
-<div id="crosshair"></div>
-<div id="interact">[ E ] COLLECT SIGIL</div>
-<div id="hit"></div>
-<div id="intro" class="overlay">
-  <div class="panel">
-    <p class="eyebrow">A HOUSE THAT REMEMBERS</p>
-    <h1>NOCTURN</h1>
-    <p class="lore">Three sigils bind the caretaker to this manor.<br>Find them. Unlock the east door. Don't let him hear you.</p>
-    <button id="start">ENTER THE HOUSE</button>
-    <small>WASD / ARROWS — MOVE &nbsp;·&nbsp; MOUSE — LOOK &nbsp;·&nbsp; E — INTERACT &nbsp;·&nbsp; F — FLASHLIGHT</small>
-  </div>
-</div>
-<div id="won" class="overlay hidden"><div class="panel"><p class="eyebrow">THE DOOR OPENS</p><h1>YOU ESCAPED</h1><button onclick="location.reload()">PLAY AGAIN</button></div></div>
-<div id="lost" class="overlay hidden"><div class="panel"><p class="eyebrow">THE HOUSE CLAIMS ANOTHER</p><h1>CAUGHT</h1><button onclick="location.reload()">TRY AGAIN</button></div></div>
+<div id="crash" class="overlay hidden"><div class="logo"><small>RUN OVER</small><h1>WRECKED</h1><p id="finalScore">0 POINTS</p></div><button onclick="location.reload()">RACE AGAIN</button></div>
 <script src="game.js"></script>
 </body></html>
