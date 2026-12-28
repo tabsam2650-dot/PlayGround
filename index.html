@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080e1c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>NEON SPRINT — Midnight Run</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080e1c'/%3E%3Cpath d='M16 48V16h9l14 18V16h9v32h-9L25 30v18z' fill='%2371e8ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game" class="game-shell">
+    <canvas id="scene" aria-label="Neon Sprint racing game"></canvas>
+    <div class="vignette"></div>
+    <header id="topbar" class="topbar">
+      <a class="brand" href="#" aria-label="Neon Sprint home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">SPRINT</span><small>STREET LEAGUE</small></span></a>
+      <div class="wallet"><span class="coin-icon">¢</span><span id="coins">1,250</span><button id="earnBtn" class="plus" aria-label="Earn credits">＋</button></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <section id="homePanel" class="home-panel">
+      <div class="eyebrow"><span class="live-dot"></span> SEASON 04 <i></i> TOKYO AFTER DARK</div>
+      <h1>MIDNIGHT<br><em>RUN</em></h1>
+      <p class="intro-copy">The city is yours. The night is young.<br>Take the fast lane.</p>
+      <div class="car-card">
+        <div class="car-card-label"><span>YOUR RIDE</span><b>01 / 03</b></div>
+        <div class="car-name">KITSUNE <span>GT-R</span></div>
+        <div class="car-class">STREET CLASS <span>◆◆◆◇◇</span></div>
+      </div>
+      <button id="raceBtn" class="race-button"><span class="flag">▶</span><span>START RACE<small>SPRINT · 3 LAPS</small></span><b>↗</b></button>
+      <button id="garageBtn" class="garage-button"><span>◈</span> TUNE YOUR RIDE <b>›</b></button>
+    </section>
+
+    <section id="raceHud" class="race-hud hidden">
+      <div class="race-topline"><div class="race-label"><span class="live-dot"></span> NIGHT SPRINT <small>· TOKYO EXPRESSWAY</small></div><button id="pauseBtn" class="pause-btn" aria-label="Pause race">Ⅱ</button></div>
+      <div class="race-metrics"><div><strong id="position">1<small>/4</small></strong><span>POSITION</span></div><div><strong id="lap">1<small>/3</small></strong><span>LAP</span></div><div><strong id="raceTime">00:00</strong><span>TIME</span></div></div>
+      <div class="progress-track"><i id="progressBar"></i><span>FINISH</span></div>
+      <div class="speedometer"><div class="speed-reading"><strong id="speed">0</strong><small>KM/H</small></div><div class="gear">GEAR <b id="gear">1</b></div><div class="nitro-meter"><span>NITRO</span><i><b id="nitroBar"></b></i></div></div>
+      <div id="countdown" class="countdown hidden">3</div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+    <section id="pausePanel" class="modal hidden"><div class="modal-card"><span class="modal-kicker">RACE CONTROL</span><h2>TAKE A<br><em>BREATHER</em></h2><p>Your run is paused. The streets will wait.</p><button id="resumeBtn" class="race-button"><span class="flag">▶</span><span>RESUME RACE<small>PICK UP WHERE YOU LEFT OFF</small></span><b>↗</b></button><button id="quitBtn" class="text-button">QUIT TO GARAGE</button></div></section>
+    <section id="finishPanel" class="modal hidden"><div class="modal-card"><span class="modal-kicker">NIGHT SPRINT COMPLETE</span><h2 id="finishTitle">NICE<br><em>DRIVE.</em></h2><p id="finishCopy">You made the city yours.</p><div class="reward-box"><span>RACE REWARD</span><strong>+ <b id="reward">240</b> <small>CR</small></strong></div><button id="againBtn" class="race-button"><span class="flag">↻</span><span>RACE AGAIN<small>BEAT YOUR BEST</small></span><b>↗</b></button><button id="homeBtn" class="text-button">BACK TO GARAGE</button></div></section>
+    <section id="garagePanel" class="modal hidden"><div class="modal-card garage-modal"><span class="modal-kicker">WORKSHOP · TOKYO</span><h2>BUILD YOUR<br><em>LEGEND.</em></h2><p>Pick a paint job. Make the night yours.</p><div class="paint-options"><button data-paint="#f44265" class="paint active" style="--paint:#f44265" aria-label="Ruby paint"></button><button data-paint="#28d6ff" class="paint" style="--paint:#28d6ff" aria-label="Cyan paint"></button><button data-paint="#ffc34a" class="paint" style="--paint:#ffc34a" aria-label="Gold paint"></button></div><div class="upgrade-line"><span>ENGINE TUNE <small>LEVEL 1 · +12 KM/H</small></span><button id="upgradeBtn">UPGRADE <b>500 CR</b></button></div><button id="closeGarage" class="text-button">BACK TO GARAGE</button></div></section>
+    <footer class="bottom-hint"><span>DRIVE THE NIGHT</span><i></i><span>OWN THE ROAD</span></footer>
+    <nav id="touchControls" class="touch-controls hidden" aria-label="Driving controls"><button class="steer" data-control="left" aria-label="Steer left">‹</button><button class="steer" data-control="right" aria-label="Steer right">›</button><button class="boost" data-control="boost" aria-label="Nitro boost"><span>⚡</span><small>NITRO</small></button></nav>
+    <div id="desktopControls" class="desktop-controls hidden">A / D OR ← / → <span>STEER</span><i>SPACE</i><span>NITRO</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
